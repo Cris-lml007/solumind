@@ -36,7 +36,7 @@
                         <label>Contrato</label>
                         <div class="input-group">
                             <select name="search-item" class="form-select" style="height: 38px;"
-                                wire:model.live="contract_id">
+                                wire:model.blur.live="contract_id">
                                 <option value="null">Seleccione contrato</option>
                                 @foreach ($contracts as $item)
                                     <option value="{{ $item->id }}">
@@ -55,7 +55,7 @@
                         <div id="search-contract" class="d-none p-1 glow-border" wire:ignore.self>
                             <label for="search">Buscar Contrato</label>
                             <input type="text" name="search" class="form-control mb-3"
-                                wire:model.live="search_contract" placeholder="Buscar codigo">
+                                wire:model.blur.live="search_contract" placeholder="Buscar codigo">
                         </div>
                     </div>
                 </div>
@@ -111,7 +111,7 @@
                     'd-none' => $this->assigned != 8,
                 ])>
                     <label>Socio</label>
-                    <select class="form-select" wire:model.live="partner_id">
+                    <select class="form-select" wire:model.blur.live="partner_id">
                         <option>Seleccione Socio</option>
                         @foreach ($partners as $item)
                             <option value="{{ $item->id }}">{{ $item->person->name . ' - ' . $item->organization }}
@@ -147,7 +147,7 @@
                 </div>
             </div>
             <label>Descripción</label>
-            <textarea class="form-control" wire:model.live="description"></textarea>
+            <textarea class="form-control" wire:model.blur.live="description"></textarea>
             <div class="text-danger" style="height: 20px;">
                 @error('description')
                     {{ $message }}
@@ -170,7 +170,7 @@
             </div>
             <div id="search-account" class="d-none p-1 glow-border" wire:ignore.self>
                 <label for="search">Buscar Cuenta</label>
-                <input type="text" name="search" class="form-control mb-3" wire:model.live="search_account"
+                <input type="text" name="search" class="form-control mb-3" wire:model.blur.live="search_account"
                     placeholder="Buscar cuenta">
             </div>
 
